@@ -1,0 +1,55 @@
+{
+  "id": "./",
+  "name": "Pokaz PWA — nowoczesne możliwości aplikacji webowych",
+  "short_name": "Pokaz PWA",
+  "description": "Interaktywny pokaz najnowszych API Progressive Web Apps: offline, powiadomienia, odznaki, pliki, udostępnianie, Picture-in-Picture i więcej.",
+  "lang": "pl",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "tabbed", "standalone"],
+  "orientation": "any",
+  "background_color": "#f4f1ea",
+  "theme_color": "#1f4d43",
+  "categories": ["developer", "productivity", "utilities"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nowa notatka offline",
+      "short_name": "Notatka",
+      "description": "Zapisz notatkę, która wyśle się w tle (Background Sync)",
+      "url": "./?action=note",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Otwórz plik tekstowy",
+      "short_name": "Plik",
+      "description": "Edytuj plik z dysku (File System Access)",
+      "url": "./?action=open",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": { "title": "share_title", "text": "share_text", "url": "share_url" }
+  },
+  "file_handlers": [
+    {
+      "action": "./?action=file",
+      "accept": { "text/plain": [".txt"], "text/markdown": [".md"] },
+      "launch_type": "single-client"
+    }
+  ],
+  "protocol_handlers": [
+    { "protocol": "web+pokaz", "url": "./?protocol=%s" }
+  ],
+  "launch_handler": { "client_mode": ["focus-existing", "auto"] },
+  "tab_strip": { "new_tab_button": { "url": "./" } },
+  "edge_side_panel": { "preferred_width": 420 }
+}
