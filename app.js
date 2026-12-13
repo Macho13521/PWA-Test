@@ -1,4 +1,4 @@
-/* Pokaz PWA – logika aplikacji */
+/* PWA-Test – logika aplikacji */
 const $ = (sel, root = document) => root.querySelector(sel);
 const state = { deferredPrompt: null, badge: 0, fileHandle: null, wakeLock: null, pipWindow: null, swReg: null };
 
@@ -116,12 +116,12 @@ const groups = [
         id: 'launch',
         title: 'Skróty, pliki i protokoły',
         api: 'shortcuts · file_handlers · protocol_handlers · launch_handler',
-        desc: 'Kliknij prawym przyciskiem ikonę zainstalowanej aplikacji, by zobaczyć skróty. Aplikacja rejestruje się też jako program do plików .txt/.md i linków web+pokaz://, a ponowne uruchomienie trafia do już otwartego okna.',
+        desc: 'Kliknij prawym przyciskiem ikonę zainstalowanej aplikacji, by zobaczyć skróty. Aplikacja rejestruje się też jako program do plików .txt/.md i linków web+pwatest://, a ponowne uruchomienie trafia do już otwartego okna.',
         supported: () => 'launchQueue' in window,
         actions: [
           {
-            label: 'Symuluj link web+pokaz:', run: () => {
-              history.replaceState(null, '', './?protocol=' + encodeURIComponent('web+pokaz://powitanie?od=pokaz'));
+            label: 'Symuluj link web+pwatest:', run: () => {
+              history.replaceState(null, '', './?protocol=' + encodeURIComponent('web+pwatest://powitanie?od=pwa-test'));
               handleLaunchParams();
               log('launch', 'Obsłużono parametr protocol z adresu – tak samo uruchomi się aplikacja po kliknięciu prawdziwego linku.');
             },
@@ -185,7 +185,7 @@ const groups = [
         api: 'showOpenFilePicker() · FileSystemWritableFileStream',
         desc: 'Otwórz plik tekstowy, zmień go i zapisz z powrotem w tym samym miejscu — bez pobierania kopii. Działa też przez „Otwórz za pomocą…” po instalacji.',
         supported: () => 'showOpenFilePicker' in window,
-        extra: () => `<p class="file-meta" id="file-meta">Brak otwartego pliku</p><textarea class="field" id="editor" spellcheck="false" aria-label="Treść pliku">Witaj w Pokazie PWA!\nOtwórz plik .txt lub .md albo zapisz tę notatkę na dysku.</textarea>`,
+        extra: () => `<p class="file-meta" id="file-meta">Brak otwartego pliku</p><textarea class="field" id="editor" spellcheck="false" aria-label="Treść pliku">Witaj w PWA-Test!\nOtwórz plik .txt lub .md albo zapisz tę notatkę na dysku.</textarea>`,
         actions: [
           { label: 'Otwórz', primary: true, run: () => openFile() },
           { label: 'Zapisz', run: () => saveFile(false) },
@@ -351,7 +351,7 @@ async function promptInstall() {
 async function setBadge(n) {
   state.badge = Math.max(0, n);
   if (!('setAppBadge' in navigator)) {
-    document.title = (state.badge ? `(${state.badge}) ` : '') + 'Pokaz PWA — nowoczesne możliwości aplikacji webowych';
+    document.title = (state.badge ? `(${state.badge}) ` : '') + 'PWA-Test — nowoczesne możliwości aplikacji webowych';
     return log('badge', `Brak API odznak – licznik ${state.badge} pokazano w tytule karty.`);
   }
   if (state.badge) await navigator.setAppBadge(state.badge); else await navigator.clearAppBadge();
@@ -363,7 +363,7 @@ async function sendNotification() {
   const perm = await Notification.requestPermission();
   if (perm !== 'granted') return log('notify', `Brak zgody na powiadomienia (${perm}).`, true);
   const reg = await navigator.serviceWorker.ready;
-  await reg.showNotification('Cześć z Pokazu PWA 👋', {
+  await reg.showNotification('Cześć z PWA-Test 👋', {
     body: 'To powiadomienie wysłał service worker. Wybierz akcję poniżej.',
     icon: './icons/icon-192.png',
     badge: './icons/badge-96.png',
@@ -493,20 +493,20 @@ async function saveFile(asNew) {
 async function shareLink() {
   if (!navigator.share) return log('share', 'Web Share niedostępne – użyj przycisku „Kopiuj” w karcie Schowek.', true);
   try {
-    await navigator.share({ title: 'Pokaz PWA', text: 'Zobacz, co potrafią dziś aplikacje webowe.', url: new URL('./', location.href).href });
+    await navigator.share({ title: 'PWA-Test', text: 'Zobacz, co potrafią dziś aplikacje webowe.', url: new URL('./', location.href).href });
     log('share', 'Udostępniono link.');
   } catch (e) { if (e.name !== 'AbortError') throw e; else log('share', 'Anulowano udostępnianie.'); }
 }
 async function shareFile() {
-  const file = new File([$('#editor')?.value || 'Pozdrowienia z Pokazu PWA!'], 'pokaz-pwa.txt', { type: 'text/plain' });
+  const file = new File([$('#editor')?.value || 'Pozdrowienia z PWA-Test!'], 'pwa-test.txt', { type: 'text/plain' });
   if (!navigator.canShare?.({ files: [file] })) return log('share', 'Ta przeglądarka nie udostępnia plików przez Web Share.', true);
   try {
-    await navigator.share({ files: [file], title: 'Notatka z Pokazu PWA' });
-    log('share', 'Udostępniono plik pokaz-pwa.txt (treść z edytora).');
+    await navigator.share({ files: [file], title: 'Notatka z PWA-Test' });
+    log('share', 'Udostępniono plik pwa-test.txt (treść z edytora).');
   } catch (e) { if (e.name !== 'AbortError') throw e; else log('share', 'Anulowano udostępnianie.'); }
 }
 async function copyText() {
-  const text = `Pokaz PWA – ${new URL('./', location.href).href}`;
+  const text = `PWA-Test – ${new URL('./', location.href).href}`;
   await navigator.clipboard.writeText(text);
   log('clipboard', `Skopiowano: „${text}”`);
 }
@@ -531,7 +531,7 @@ async function openPip() {
   pip.document.documentElement.dataset.theme = document.documentElement.dataset.theme;
   pip.document.body.innerHTML = `
     <div style="display:grid;place-items:center;gap:10px;height:100vh;padding:16px;text-align:center">
-      <div class="eyebrow" style="margin:0">Stoper · Pokaz PWA</div>
+      <div class="eyebrow" style="margin:0">Stoper · PWA-Test</div>
       <div id="t" style="font:600 2.6rem/1 var(--mono);letter-spacing:-.02em">00:00.0</div>
       <button class="btn btn-sm btn-primary" id="p">Pauza</button>
     </div>`;
@@ -662,7 +662,7 @@ function handleLaunchParams() {
     focusCard('share');
   }
   if (p.has('protocol')) {
-    showLaunch('Otwarto link web+pokaz:', p.get('protocol'));
+    showLaunch('Otwarto link web+pwatest:', p.get('protocol'));
     focusCard('launch');
   }
   switch (p.get('action')) {

@@ -1,7 +1,7 @@
-/* Service worker Pokazu PWA */
+/* Service worker PWA-Test */
 importScripts('./idb.js');
 
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.0.1';
 const SHELL = `pokaz-shell-${VERSION}`;
 const RUNTIME = `pokaz-runtime-${VERSION}`;
 const SHELL_FILES = [
@@ -118,7 +118,7 @@ self.addEventListener('periodicsync', (event) => {
 
 // Push z serwera (gdyby był skonfigurowany).
 self.addEventListener('push', (event) => {
-  const data = event.data ? event.data.json() : { title: 'Pokaz PWA', body: 'Wiadomość push' };
+  const data = event.data ? event.data.json() : { title: 'PWA-Test', body: 'Wiadomość push' };
   event.waitUntil(self.registration.showNotification(data.title, {
     body: data.body,
     icon: './icons/icon-192.png',

@@ -1,4 +1,4 @@
-# Pokaz PWA
+# PWA-Test
 
 Interaktywny pokaz nowoczesnych możliwości Progressive Web Apps (instalacja, offline, powiadomienia, odznaki, Background Sync, File System Access, Web Share, Document Picture-in-Picture, View Transitions i inne).
 

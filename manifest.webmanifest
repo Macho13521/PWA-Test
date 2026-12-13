@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Pokaz PWA — nowoczesne możliwości aplikacji webowych",
-  "short_name": "Pokaz PWA",
+  "name": "PWA-Test — nowoczesne możliwości aplikacji webowych",
+  "short_name": "PWA-Test",
   "description": "Interaktywny pokaz najnowszych API Progressive Web Apps: offline, powiadomienia, odznaki, pliki, udostępnianie, Picture-in-Picture i więcej.",
   "lang": "pl",
   "dir": "ltr",
@@ -47,7 +47,7 @@
     }
   ],
   "protocol_handlers": [
-    { "protocol": "web+pokaz", "url": "./?protocol=%s" }
+    { "protocol": "web+pwatest", "url": "./?protocol=%s" }
   ],
   "launch_handler": { "client_mode": ["focus-existing", "auto"] },
   "tab_strip": { "new_tab_button": { "url": "./" } },
